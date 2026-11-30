@@ -6,7 +6,7 @@ import type { Instrumentation } from "next";
  * WizeLens traces each request to this server, with Next's own render, route
  * handler and fetch spans inside it. On in development (dashboard at
  * /_wizelens). In production only with WIZELENS_ENABLED=true (k8s/), and then
- * SEND-ONLY: traces go to WIZELENS_HUB with WIZELENS_HUB_TOKEN, and /_wizelens
+ * SEND-ONLY: traces go to WIZELENS_ENDPOINT with WIZELENS_TOKEN, and /_wizelens
  * serves nothing but the browser span intake.
  *
  * Node.js runtime only: the add-on needs node:http, and the NEXT_RUNTIME check
@@ -22,7 +22,7 @@ export async function register() {
   if (process.env.NEXT_RUNTIME !== "nodejs" || !ENABLED) return;
   try {
     const { registerWizeLens } = await import("@wizeworks/lens-node/next");
-    registerWizeLens({ serviceName: "wizeworks-site", enabled: true });
+    registerWizeLens({ service: "wizeworks-site", enabled: true });
   } catch (err) {
     console.warn("[wizelens] tracing did not start", err);
   }

@@ -2,12 +2,7 @@
 // lands ahead of react-dom.
 //
 // WizeLens: React reports every commit to a global hook that react-dom reads
-// once, when it loads. Installing it here times each render per component. Only
-// when this page's server traces it; see app/wizelens.tsx.
+// once, when it loads. This import installs it, so each render is timed per
+// component. The browser only sends when its server traces; see app/wizelens.tsx.
 
-import { installReactHook } from '@wizeworks/lens-react';
-import { serverTraces } from './app/wizelens';
-
-if (serverTraces()) {
-  installReactHook();
-}
+import '@wizeworks/lens-react/install';

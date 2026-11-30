@@ -171,7 +171,7 @@ add-on serves no dashboard, and it keeps a quarter of requests
 The ingest key is the site's one secret. The deploy workflow reads
 `wizelens-key-wizeworks-site` from the vault named by the `AZURE_KEY_VAULT_NAME`
 repository variable and writes it into the `site-secrets` Secret as
-`WIZELENS_KEY_WIZEWORKS_SITE`, which the Deployment maps to `WIZELENS_HUB_TOKEN`.
+`WIZELENS_KEY_WIZEWORKS_SITE`, which the Deployment maps to `WIZELENS_TOKEN`.
 Every part is optional: no variable, no key, or no read access, and the site
 rolls out untraced.
 
