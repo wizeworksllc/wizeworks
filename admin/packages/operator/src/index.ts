@@ -145,3 +145,28 @@ export type {
   OperatorAnnouncementListParams,
   OperatorAnnouncementListResult,
 } from './types';
+
+// RocketEase's operator API: a second product, a second contract (its
+// docs/operator-api.md). Kept in its own folder so the sparx client stays sparx's.
+export {
+  createRocketEaseOperatorClient,
+  RocketEaseApiError,
+  ROCKETEASE_TOKEN_HEADER,
+  ROCKETEASE_OPERATOR_ID_HEADER,
+  ROCKETEASE_OPERATOR_EMAIL_HEADER,
+  type RocketEaseOperatorClient,
+  type RocketEaseOperatorClientConfig,
+} from './rocketease/client';
+
+export type {
+  RocketEaseOperator,
+  RocketEaseBetaSummary,
+  RocketEaseBeta,
+  RocketEaseOrganizationListItem,
+  RocketEaseOrganizationListParams,
+  RocketEaseOrganizationListResult,
+  RocketEaseSpendByKind,
+  RocketEaseOrganizationDetail,
+  RocketEaseBetaInput,
+  RocketEaseSpendResult,
+} from './rocketease/types';

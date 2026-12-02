@@ -26,6 +26,12 @@ contracts cross the repos. When one changes in sparx, change this app in step.
 | Operator sign-in tables | `wize_admin` migrations in `wizeworks/packages/db/prisma/migrations` | `packages/operator-auth` (Better Auth over Kysely) |
 | Operator emails | email-worker renders `email.send` | `packages/operator-auth/src/email.ts` publishes it on NATS |
 
+One more crosses into RocketEase, a second product run from the same console:
+
+| Contract | RocketEase side | This side |
+|---|---|---|
+| Operator API | platform `/internal/operator/*` routes, specified in its `docs/operator-api.md` | `packages/operator/src/rocketease` (the client), `app/(console)/rocketease` |
+
 The sign-in tables are the one that bites. Better Auth writes whatever columns
 its plugins declare, and the tables are created by sparx migrations. Upgrading
 `better-auth` here can need a migration there first. 1.6.33 did: it added two
@@ -46,6 +52,7 @@ The deploy reads these from Key Vault `kv-wizeworks-prod-cus` into the
 | `OPERATOR_BOOTSTRAP_PASSWORD` | `operator-bootstrap-password` | optional |
 | `NEXT_ACTIONS_KEY_ADMIN` | `next-actions-key-admin` | optional |
 | `WIZELENS_KEY_ADMIN` | `wizelens-key-admin` | optional |
+| `ROCKETEASE_OPERATOR_TOKEN` | `rocketease-operator-token` | optional; without it the RocketEase pages say it is not connected |
 
 They were copied from `kv-sparx-prod-cus` with `scripts/copy-secrets-from-sparx.sh`.
 `OPERATOR_AUTH_SECRET` and the operator token must stay equal to sparx's: the
