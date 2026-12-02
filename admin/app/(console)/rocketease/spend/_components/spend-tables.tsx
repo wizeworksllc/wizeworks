@@ -9,7 +9,7 @@ import {
   Text,
 } from '@wizeworks/ui';
 import type { RocketEaseSpendResult } from '@wizeworks/operator';
-import { formatUsd } from '@/lib/rocketease-format';
+import { formatUsd, NO_LIMIT } from '@/lib/rocketease-format';
 import { LimitBar } from '../../_components/limit-bar';
 
 const num = (n: number) => n.toLocaleString('en-US');
@@ -75,7 +75,11 @@ export function OrganizationSpendTable({ spend }: { spend: RocketEaseSpendResult
         <TableRow>
           <TableHead>Organization</TableHead>
           <TableHead className="text-right">Jobs</TableHead>
-          <TableHead>Of the {formatUsd(spend.ceilingUsd)} limit</TableHead>
+          <TableHead>
+            {spend.ceilingUsd === null
+              ? `Monthly limit: ${NO_LIMIT.toLowerCase()}`
+              : `Of the ${formatUsd(spend.ceilingUsd)} limit`}
+          </TableHead>
           <TableHead className="text-right">Our cost</TableHead>
         </TableRow>
       </TableHeader>

@@ -5,7 +5,7 @@ import { NativeSelect } from '@wizeworks/silicaui-react';
 import { Button, Card, Heading, PageHeader, Stack, Text } from '@wizeworks/ui';
 import type { RocketEaseSpendResult } from '@wizeworks/operator';
 import { rocketEaseApi, rocketEaseErrorMessage } from '@/lib/rocketease-api';
-import { formatUsd, monthLabel, recentMonths } from '@/lib/rocketease-format';
+import { formatUsd, monthLabel, NO_LIMIT, recentMonths } from '@/lib/rocketease-format';
 import { ErrorCard } from '../_components/error-card';
 import { StatCard } from '../_components/stat-card';
 import { OrganizationSpendTable, VendorTable } from './_components/spend-tables';
@@ -48,7 +48,7 @@ export default async function RocketEaseSpendPage({
         title="Our spend"
         description={
           spend
-            ? `What vendors bill us for RocketEase AI. Limits: ${formatUsd(spend.ceilingUsd)} per organization each month, ${formatUsd(spend.perJobCeilingUsd)} per job.`
+            ? `What vendors bill us for RocketEase AI. ${limitsSentence(spend)}`
             : 'What vendors bill us for RocketEase AI.'
         }
         actions={<MonthPicker selected={spend?.month ?? month} />}
@@ -56,6 +56,19 @@ export default async function RocketEaseSpendPage({
       {spend ? <SpendBody spend={spend} /> : <ErrorCard message={error ?? 'Spend unavailable.'} />}
     </Stack>
   );
+}
+
+/** Either limit may be unset (null); say so rather than show $0.00. */
+function limitsSentence(spend: RocketEaseSpendResult): string {
+  const org =
+    spend.ceilingUsd === null
+      ? 'no limit per organization'
+      : `${formatUsd(spend.ceilingUsd)} per organization each month`;
+  const job =
+    spend.perJobCeilingUsd === null
+      ? 'no limit per job'
+      : `${formatUsd(spend.perJobCeilingUsd)} per job`;
+  return `Limits: ${org}, ${job}.`;
 }
 
 function SpendBody({ spend }: { spend: RocketEaseSpendResult }) {
@@ -70,10 +83,10 @@ function SpendBody({ spend }: { spend: RocketEaseSpendResult }) {
         />
         <StatCard
           label="Organizations at 80% of their limit or more"
-          value={num(spend.nearLimit)}
+          value={spend.ceilingUsd === null ? NO_LIMIT : num(spend.nearLimit)}
           detail={
             spend.highest
-              ? `Highest: ${spend.highest.name}, ${spend.highest.percent}%`
+              ? `Highest: ${spend.highest.name}${spend.highest.percent === null ? '' : `, ${spend.highest.percent}%`}`
               : 'No organization has a cost this month.'
           }
         />

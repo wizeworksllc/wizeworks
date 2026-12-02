@@ -11,7 +11,7 @@ import {
   Text,
 } from '@wizeworks/ui';
 import type { RocketEaseOrganizationDetail } from '@wizeworks/operator';
-import { formatUsd, monthLabel, percentOf } from '@/lib/rocketease-format';
+import { formatUsd, monthLabel, NO_LIMIT, percentOf } from '@/lib/rocketease-format';
 import { LimitBar } from '../../../_components/limit-bar';
 
 type Spend = RocketEaseOrganizationDetail['spend'];
@@ -21,7 +21,7 @@ type Spend = RocketEaseOrganizationDetail['spend'];
 // credits.
 export function CostsCard({ spend }: { spend: Spend }) {
   const percent = percentOf(spend.vendorCostUsd, spend.ceilingUsd);
-  const ceiling = formatUsd(spend.ceilingUsd);
+  const ceiling = spend.ceilingUsd === null ? null : formatUsd(spend.ceilingUsd);
   return (
     <Card>
       <Stack gap={4}>
@@ -39,13 +39,21 @@ export function CostsCard({ spend }: { spend: Spend }) {
             <Text className="text-2xl font-medium tracking-tight tabular-nums">
               {formatUsd(spend.vendorCostUsd)}
               <Text as="span" size="sm" variant="muted" className="ml-1 font-normal tracking-normal">
-                of {ceiling}
+                {ceiling ? `of ${ceiling}` : `· ${NO_LIMIT}`}
               </Text>
             </Text>
-            <LimitBar percent={percent} label={`${percent} percent of the monthly limit used`} />
-            <Text size="sm" variant="muted">
-              New jobs stop at {ceiling}. Jobs already running finish.
-            </Text>
+            {ceiling ? (
+              <>
+                <LimitBar percent={percent} label={`${percent} percent of the monthly limit used`} />
+                <Text size="sm" variant="muted">
+                  New jobs stop at {ceiling}. Jobs already running finish.
+                </Text>
+              </>
+            ) : (
+              <Text size="sm" variant="muted">
+                No monthly limit is set, so nothing stops new jobs.
+              </Text>
+            )}
           </Stack>
           <KindTable spend={spend} />
         </div>

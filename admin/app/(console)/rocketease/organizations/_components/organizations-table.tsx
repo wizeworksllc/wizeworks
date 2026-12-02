@@ -10,7 +10,7 @@ import {
   Text,
 } from '@wizeworks/ui';
 import type { RocketEaseOrganizationListItem } from '@wizeworks/operator';
-import { formatDay, formatUsd, monthLabel } from '@/lib/rocketease-format';
+import { formatDay, formatUsd, monthLabel, NO_LIMIT } from '@/lib/rocketease-format';
 import { BetaChip } from '../../_components/beta-chip';
 import type { BetaColumn } from './beta-columns';
 
@@ -24,7 +24,7 @@ export function OrganizationsTable({
   items: RocketEaseOrganizationListItem[];
   betas: BetaColumn[];
   /** Omitted without rocketease:spend. */
-  spend?: { month: string; ceilingUsd: number };
+  spend?: { month: string; ceilingUsd: number | null };
 }) {
   return (
     <Table>
@@ -74,8 +74,9 @@ export function OrganizationsTable({
                   {formatUsd(org.spendUsd)}
                 </Text>
                 <Text as="span" size="sm" variant="muted">
-                  {' '}
-                  of {formatUsd(spend.ceilingUsd)}
+                  {spend.ceilingUsd === null
+                    ? ` · ${NO_LIMIT}`
+                    : ` of ${formatUsd(spend.ceilingUsd)}`}
                 </Text>
               </TableCell>
             ) : null}

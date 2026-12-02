@@ -101,7 +101,9 @@ export default async function RocketEaseOrganizationsPage({
           {canSeeSpend ? (
             <Text size="sm" variant="muted">
               Spend is what vendors bill us for this organization&apos;s AI media.{' '}
-              {formatUsd(result.ceilingUsd)} is the monthly limit per organization.
+              {result.ceilingUsd === null
+                ? 'No monthly limit per organization is set.'
+                : `${formatUsd(result.ceilingUsd)} is the monthly limit per organization.`}
             </Text>
           ) : null}
         </Stack>

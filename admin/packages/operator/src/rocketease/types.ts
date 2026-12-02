@@ -47,7 +47,8 @@ export interface RocketEaseOrganizationListParams {
 export interface RocketEaseOrganizationListResult {
   items: RocketEaseOrganizationListItem[];
   total: number;
-  ceilingUsd: number;
+  /** null: no monthly limit is configured. */
+  ceilingUsd: number | null;
   month: string;
 }
 
@@ -56,8 +57,7 @@ export interface RocketEaseSpendByKind {
   label: string;
   jobs: number;
   vendorCostUsd: number;
-  /** null: the price is not set. */
-  credits: number | null;
+  credits: number;
 }
 
 export interface RocketEaseOrganizationDetail {
@@ -71,9 +71,10 @@ export interface RocketEaseOrganizationDetail {
   spend: {
     month: string;
     vendorCostUsd: number;
-    ceilingUsd: number;
+    ceilingUsd: number | null;
     byKind: RocketEaseSpendByKind[];
-    /** Music is paid in Epidemic credits, not dollars. */
+    /** Music is paid in Epidemic credits, not dollars. `credits` null: mixes
+     *  were made but no price is set. */
     music: { mixes: number; credits: number | null };
   };
 }
@@ -88,13 +89,14 @@ export interface RocketEaseBetaInput {
 
 export interface RocketEaseSpendResult {
   month: string;
-  ceilingUsd: number;
-  perJobCeilingUsd: number;
+  /** null: no limit configured (so every `percent` below is null too). */
+  ceilingUsd: number | null;
+  perJobCeilingUsd: number | null;
   vendorCostUsd: number;
   jobs: number;
   /** Organizations at 80% of `ceilingUsd` or more. */
   nearLimit: number;
-  highest: { organizationId: string; name: string; percent: number } | null;
+  highest: { organizationId: string; name: string; percent: number | null } | null;
   byVendor: { vendor: string; label: string; jobs: number; vendorCostUsd: number }[];
   /** Only organizations with a cost that month. */
   byOrganization: {
@@ -102,7 +104,7 @@ export interface RocketEaseSpendResult {
     name: string;
     jobs: number;
     vendorCostUsd: number;
-    percent: number;
+    percent: number | null;
   }[];
   /** Every Epidemic call ever (the free credits do not renew); null when the
    *  catalogue is not Epidemic. */

@@ -26,10 +26,13 @@ export function recentMonths(count: number, now: Date = new Date()): string[] {
   return months;
 }
 
-/** Spend as a whole percent of a ceiling; 0 when there is no ceiling. */
-export function percentOf(value: number, ceiling: number): number {
-  return ceiling > 0 ? Math.round((value / ceiling) * 100) : 0;
+/** Spend as a whole percent of a ceiling; null when no limit is set. */
+export function percentOf(value: number, ceiling: number | null): number | null {
+  return ceiling !== null && ceiling > 0 ? Math.round((value / ceiling) * 100) : null;
 }
+
+/** The words shown wherever a limit would be, when none is configured. */
+export const NO_LIMIT = 'No limit set';
 
 /** At or over this share of the monthly limit an organization is "near" it. */
 export const NEAR_LIMIT_PERCENT = 80;

@@ -27,8 +27,9 @@ describe('rocketease-format', () => {
     expect(formatDay('2026-11-28T23:30:00.000Z')).toBe('Nov 28, 2026');
   });
 
-  it('rounds a share of the ceiling and survives a zero ceiling', () => {
+  it('rounds a share of the ceiling; no ceiling means no percent', () => {
     expect(percentOf(4.12, 25)).toBe(16);
-    expect(percentOf(3, 0)).toBe(0);
+    expect(percentOf(3, null)).toBeNull();
+    expect(percentOf(3, 0)).toBeNull();
   });
 });
