@@ -2,7 +2,9 @@ import Link from 'next/link';
 import { hasCapability, requireCapability } from '@wizeworks/operator-auth/next';
 import { logOperatorAction } from '@wizeworks/operator-auth';
 import { Input } from '@wizeworks/silicaui-react';
-import { Button, buttonClasses, PageHeader, Stack, Text } from '@wizeworks/ui';
+import { Button, PageHeader, Stack, Text } from '@wizeworks/ui';
+// The server entry: this page is a server component, and the main entry's copy is client-only.
+import { buttonClasses } from '@wizeworks/silicaui-react/server';
 import type { RocketEaseOrganizationListResult } from '@wizeworks/operator';
 import { rocketEaseApi, rocketEaseErrorMessage } from '@/lib/rocketease-api';
 import { formatUsd } from '@/lib/rocketease-format';
