@@ -56,6 +56,12 @@ export const OPERATOR_CAPABILITIES = [
   // read/act pair: there is nothing sensitive to READ here (every live row is
   // already on a public page), so the only thing worth gating is writing one.
   'announcement:manage',
+  // RocketEase (a second product, its own operator API): read organizations,
+  // their size and betas; turn a beta on or off for one; see what its AI media
+  // costs us. Never its customers' content, and never a customer session.
+  'rocketease:read',
+  'rocketease:beta',
+  'rocketease:spend',
   // Manage the operator roster itself — grant/revoke capabilities, add/remove
   // operators. The ONLY capability that touches the operator identity store.
   'operator:admin',
@@ -89,6 +95,9 @@ export const OPERATOR_CAPABILITY_LABELS: Record<OperatorCapability, string> = {
   'feedback:respond': 'Feedback: respond to submissions',
   'feedback:admin': 'Feedback: administer (delete / configure)',
   'announcement:manage': 'Announcements: write the header notice bar',
+  'rocketease:read': 'RocketEase: read organizations & betas',
+  'rocketease:beta': 'RocketEase: turn a beta on or off',
+  'rocketease:spend': 'RocketEase: see our vendor costs',
   'operator:admin': 'Operators: manage the operator roster',
 };
 
@@ -102,9 +111,17 @@ export const CAPABILITY_BUNDLES = {
   // (brandon@wize.works, D10) gets this.
   super_admin: [...OPERATOR_CAPABILITIES],
   // Full sparx product operations, but not operator-roster management.
-  sparx_admin: OPERATOR_CAPABILITIES.filter((c) => c !== 'operator:admin'),
+  sparx_admin: OPERATOR_CAPABILITIES.filter(
+    (c) => c !== 'operator:admin' && !c.startsWith('rocketease:')
+  ),
+  // Full RocketEase operations.
+  rocketease_admin: [
+    'rocketease:read',
+    'rocketease:beta',
+    'rocketease:spend',
+  ] satisfies OperatorCapability[],
   // Financial data only, all products.
-  billing_admin: ['billing:read', 'billing:act'] satisfies OperatorCapability[],
+  billing_admin: ['billing:read', 'billing:act', 'rocketease:spend'] satisfies OperatorCapability[],
   // Read + bounded support actions + feedback replies; read (not act) on the
   // user + site rosters for lookups. No billing, no suspend.
   support: [

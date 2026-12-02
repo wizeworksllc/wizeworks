@@ -10,6 +10,8 @@ import {
   LifeBuoy,
   Megaphone,
   MessageSquare,
+  Receipt,
+  Rocket,
   TrendingUp,
   Users,
 } from 'lucide-react';
@@ -46,8 +48,10 @@ export const CONSOLE_NAV_GROUPS: ConsoleNavGroup[] = [
     label: null,
     items: [{ href: '/', label: 'Overview', icon: Home }],
   },
+  // Grouped by PRODUCT. The headings are product names, styled as written
+  // (`sparx`, `RocketEase`), so the rail and drawer never uppercase them.
   {
-    label: 'Accounts',
+    label: 'sparx',
     items: [
       {
         href: '/sparx/tenants',
@@ -70,11 +74,6 @@ export const CONSOLE_NAV_GROUPS: ConsoleNavGroup[] = [
         capability: 'site:read',
         prefix: true,
       },
-    ],
-  },
-  {
-    label: 'Growth',
-    items: [
       {
         href: '/sparx/metrics',
         label: 'Metrics',
@@ -96,11 +95,6 @@ export const CONSOLE_NAV_GROUPS: ConsoleNavGroup[] = [
         capability: 'partner:read',
         prefix: true,
       },
-    ],
-  },
-  {
-    label: 'Money',
-    items: [
       {
         href: '/sparx/billing',
         label: 'Billing',
@@ -108,11 +102,6 @@ export const CONSOLE_NAV_GROUPS: ConsoleNavGroup[] = [
         capability: 'billing:read',
         prefix: true,
       },
-    ],
-  },
-  {
-    label: 'Support',
-    items: [
       {
         href: '/sparx/support',
         label: 'Support',
@@ -127,16 +116,30 @@ export const CONSOLE_NAV_GROUPS: ConsoleNavGroup[] = [
         capability: 'feedback:respond',
         prefix: true,
       },
-    ],
-  },
-  {
-    label: 'Infrastructure',
-    items: [
       {
         href: '/sparx/domains',
         label: 'Domains',
         icon: Globe,
         capability: 'domain:manage',
+        prefix: true,
+      },
+    ],
+  },
+  {
+    label: 'RocketEase',
+    items: [
+      {
+        href: '/rocketease/organizations',
+        label: 'Organizations',
+        icon: Rocket,
+        capability: 'rocketease:read',
+        prefix: true,
+      },
+      {
+        href: '/rocketease/spend',
+        label: 'Our spend',
+        icon: Receipt,
+        capability: 'rocketease:spend',
         prefix: true,
       },
     ],

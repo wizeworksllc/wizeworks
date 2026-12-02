@@ -12,6 +12,9 @@
 #   NATS       `email.send` for operator password emails; sparx's email-worker
 #              renders and sends them
 #
+# and into the rocketease namespace for one: its platform Service's
+# /internal/operator/* routes, with ROCKETEASE_OPERATOR_TOKEN.
+#
 # Secrets come from Key Vault `kv-wizeworks-prod-cus` into `admin-secrets`; the
 # deploy workflow lists which, and admin/README.md says how they got there.
 apiVersion: apps/v1
@@ -50,8 +53,8 @@ spec:
               containerPort: 3000
           envFrom:
             # OPERATOR_DATABASE_URL, OPERATOR_AUTH_SECRET,
-            # SPARX_INTERNAL_OPERATOR_TOKEN, and OPERATOR_BOOTSTRAP_PASSWORD
-            # when the vault has it.
+            # SPARX_INTERNAL_OPERATOR_TOKEN, and OPERATOR_BOOTSTRAP_PASSWORD and
+            # ROCKETEASE_OPERATOR_TOKEN when the vault has them.
             - secretRef:
                 name: admin-secrets
           env:
@@ -68,6 +71,11 @@ spec:
               value: https://admin.wize.works
             - name: SPARX_API_REST_URL
               value: http://api-rest.sparx-prod.svc.cluster.local:3000
+            # RocketEase's operator API (docs/operator-api.md in that repo). It
+            # answers only in-cluster. Without ROCKETEASE_OPERATOR_TOKEN the
+            # RocketEase pages say it is not connected; nothing else breaks.
+            - name: ROCKETEASE_OPERATOR_URL
+              value: http://platform.rocketease.svc.cluster.local
             # The platform tenant, which operator emails are attributed to.
             - name: SPARX_PLATFORM_TENANT_ID
               value: 1bfef66a-a489-4e0f-99fd-f041adc7ffaa

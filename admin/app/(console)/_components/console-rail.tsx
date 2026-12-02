@@ -101,7 +101,7 @@ export function ConsoleRail({
             >
               {group.label ? (
                 expanded ? (
-                  <div className="text-base-content px-2 pt-3 pb-0.5 text-xs font-medium tracking-wider uppercase">
+                  <div className="text-base-content px-2 pt-3 pb-0.5 text-xs font-medium tracking-wide">
                     {group.label}
                   </div>
                 ) : (
