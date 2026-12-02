@@ -34,6 +34,14 @@ export function percentOf(value: number, ceiling: number | null): number | null 
 /** The words shown wherever a limit would be, when none is configured. */
 export const NO_LIMIT = 'No limit set';
 
+/** The spend page's limits line. A limit that is not set is left out. */
+export function limitsSentence(perOrgUsd: number | null, perJobUsd: number | null): string {
+  const parts: string[] = [];
+  if (perOrgUsd !== null) parts.push(`${formatUsd(perOrgUsd)} per organization each month`);
+  if (perJobUsd !== null) parts.push(`${formatUsd(perJobUsd)} per job`);
+  return parts.length > 0 ? `Limits: ${parts.join(', ')}.` : 'No limits are set.';
+}
+
 /** At or over this share of the monthly limit an organization is "near" it. */
 export const NEAR_LIMIT_PERCENT = 80;
 

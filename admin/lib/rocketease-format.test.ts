@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatDay, formatUsd, monthLabel, percentOf, recentMonths } from './rocketease-format';
+import { formatDay, formatUsd, limitsSentence, monthLabel, percentOf, recentMonths } from './rocketease-format';
 
 describe('rocketease-format', () => {
   it('formats dollars with two places', () => {
@@ -20,6 +20,13 @@ describe('rocketease-format', () => {
       '2026-12',
       '2026-11',
     ]);
+  });
+
+  it('leaves an unset limit out of the limits line', () => {
+    expect(limitsSentence(25, 3)).toBe('Limits: $25.00 per organization each month, $3.00 per job.');
+    expect(limitsSentence(null, 3)).toBe('Limits: $3.00 per job.');
+    expect(limitsSentence(25, null)).toBe('Limits: $25.00 per organization each month.');
+    expect(limitsSentence(null, null)).toBe('No limits are set.');
   });
 
   it('reads a bare date in UTC', () => {
