@@ -12,7 +12,7 @@
     "@wizeworks/lens-node": "1.0.0-rc.2",
     "@wizeworks/lens-react": "1.0.0-rc.2",
     "@wizeworks/silicaui-react": "^0.55.0",
-    "next": "^16.4.1",
+    "next": "^16.4.6",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "sharp": "^0.35.5"
