@@ -109,4 +109,8 @@ export interface RocketEaseSpendResult {
   /** Every Epidemic call ever (the free credits do not renew); null when the
    *  catalogue is not Epidemic. */
   epidemic: { creditsUsed: number; creditsTotal: number; downloads: number; previews: number } | null;
+  /** The month's songs: downloads (each bought once, reused by every customer),
+   *  mixes finished, and what the downloads cost (null = a price not recorded).
+   *  Not in `vendorCostUsd`. Absent from a RocketEase build older than M15.3. */
+  songs?: { bought: number; mixes: number; costUsd: number | null };
 }

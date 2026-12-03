@@ -68,7 +68,7 @@ function SpendBody({ spend }: { spend: RocketEaseSpendResult }) {
   const e = spend.epidemic;
   return (
     <>
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         <StatCard
           label="Vendor cost"
           value={formatUsd(spend.vendorCostUsd)}
@@ -93,6 +93,7 @@ function SpendBody({ spend }: { spend: RocketEaseSpendResult }) {
               : 'The music catalogue is not Epidemic.'
           }
         />
+        <SongsCard songs={spend.songs} month={spend.month} />
       </div>
       <Section title="By vendor">
         <VendorTable spend={spend} />
@@ -105,6 +106,18 @@ function SpendBody({ spend }: { spend: RocketEaseSpendResult }) {
         recorded, not this month: the free credits do not renew.
       </Text>
     </>
+  );
+}
+
+/** Songs are bought once and reused, so their cost sits beside the ceiling, not in it. */
+function SongsCard({ songs, month }: { songs: RocketEaseSpendResult['songs']; month: string }) {
+  if (!songs) return <StatCard label="Songs bought" value="Not reported" detail="This RocketEase build does not report songs yet." />;
+  return (
+    <StatCard
+      label="Songs bought"
+      value={num(songs.bought)}
+      detail={`${songs.costUsd === null ? 'Price not recorded' : formatUsd(songs.costUsd)}. ${num(songs.mixes)} ${songs.mixes === 1 ? 'mix' : 'mixes'} in ${monthLabel(month)}. Each song is bought once and reused.`}
+    />
   );
 }
 
