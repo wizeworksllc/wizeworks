@@ -24,10 +24,11 @@
  * and quoting an aspirational figure from a product site onto the parent
  * company's portfolio would launder it into a fact.
  *
- * ⚠️ ROCKETEASE HAS NO ARTICLE ON PURPOSE. It is coming soon, so its detail
- * page falls back to the short form. Its site's testimonials are still
- * placeholders and its screenshots are dated mockups — write the article once
- * it opens, from what is true then.
+ * ⚠️ ROCKETEASE HAS NO ARTICLE ON PURPOSE. It runs in production but is not
+ * launched yet (billing and the network approvals are pending), so its detail
+ * page falls back to the short form and the site lists it without promoting
+ * it. Its site's testimonials are still placeholders — write the article at
+ * launch, from what is true then.
  *
  * Kept separate from `products.ts` so the index data stays small — the homepage
  * and footer import that and never pay for this.

@@ -71,9 +71,9 @@ export default async function ProductPage({
         <Reveal>
           <div className="grid gap-12 md:grid-cols-[1fr_0.85fr] md:items-start md:gap-16">
             <div className="grid gap-8">
-              {product.status === "coming-soon" && (
+              {product.status === "launching-soon" && (
                 <span className="w-fit rounded-full border border-base-300 px-2.5 py-0.5 text-sm text-base-content/75">
-                  Coming soon
+                  Launching soon
                 </span>
               )}
               <p className="lead max-w-[54ch] text-base-content/85">
@@ -251,7 +251,7 @@ export default async function ProductPage({
                   href={product.url}
                   className={`${buttonClasses({ color: "primary", size: "lg" })} group`}
                 >
-                  {product.status === "coming-soon"
+                  {product.status === "launching-soon"
                     ? `See ${product.name}`
                     : `Try ${product.name}`}
                   <span

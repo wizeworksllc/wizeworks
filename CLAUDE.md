@@ -4,7 +4,7 @@
 
 Brand and product-spec documentation for **WizeWorks LLC** — the parent company / product
 studio behind WizeLens, Piggles, sparx, AGCONN, kanNINJA, jotacular, SilicaUI,
-and RocketEase (coming soon).
+and RocketEase (launching soon).
 
 ```
 docs/design.md      Design system — brand foundation, logo rules, palette, type, materials
@@ -64,7 +64,7 @@ built on.** Adding a product means: an entry in `lib/products.ts`, an article in
 `lib/product-articles.ts`, a colour role in `styles/theme.css`, and an entry in
 the three `ACCENT` maps (portfolio, products index, product detail).
 `featured: true` puts one product in the homepage spotlight (WizeLens now);
-`status: "coming-soon"` labels a product and keeps it out of "live" claims. Counts on
+`status: "launching-soon"` labels a product and keeps it out of "live" claims. Counts on
 the page are derived from `PRODUCTS.length`, so they never need touching.
 
 The contact form's delivery is intentionally unconfigured — `/api/contact`

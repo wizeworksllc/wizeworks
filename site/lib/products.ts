@@ -62,11 +62,13 @@ export type Product = {
    */
   featured?: boolean;
   /**
-   * "coming-soon" marks a product that is announced but not yet open to
-   * everyone. It is labelled as such wherever it appears, and it is left out
-   * of anything that claims a product is live or offers its support.
+   * "launching-soon" marks a product that is built and running in production
+   * but not yet publicly launched (for RocketEase: billing and the social
+   * network approvals are still pending). It is labelled "Launching soon"
+   * wherever it appears, and it is left out of anything that claims a product
+   * is live or offers its support — listed, not promoted.
    */
-  status?: "coming-soon";
+  status?: "launching-soon";
 };
 
 export const PRODUCTS: Product[] = [
@@ -220,8 +222,10 @@ export const PRODUCTS: Product[] = [
     outcome:
       "Plan, publish, engage, and grow across every platform from one social marketing platform.",
     color: "rocketease",
-    // No screenshot until it opens: the captures in the RocketEase repo are
-    // design mockups, and the well says "Interface pending" rather than show one.
+    // Captured from the production app (Analytics, WizeLens workspace), not
+    // the design mockups in the RocketEase repo. The signed-in user's name was
+    // hidden before capture.
+    screenshot: "/products/rocketease.png",
     url: "https://rocketease.com",
     highlights: [
       "Plan, publish, engage and optimize — one platform, every step.",
@@ -232,12 +236,12 @@ export const PRODUCTS: Product[] = [
     ],
     href: "/products/rocketease",
     draft: false,
-    status: "coming-soon",
+    status: "launching-soon",
   },
 ];
 
-/** Products open to everyone — not marked coming soon. */
-export const LIVE_PRODUCTS = PRODUCTS.filter((p) => p.status !== "coming-soon");
+/** Products open to everyone — not marked launching soon. */
+export const LIVE_PRODUCTS = PRODUCTS.filter((p) => p.status !== "launching-soon");
 
 /** The spotlight product, if one is set. */
 export const FEATURED_PRODUCT = PRODUCTS.find((p) => p.featured);
