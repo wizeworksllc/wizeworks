@@ -19,7 +19,8 @@
    ---------------------------------------------------------------------------- */
 @plugin "@wizeworks/silicaui" {
   colors: primary, secondary, accent, neutral, info, success, warning, error,
-          kanninja, agconn, sparx, piggles, jotacular, silicaui;
+          kanninja, agconn, sparx, piggles, jotacular, silicaui,
+          wizelens, rocketease;
 }
 
 /* ----------------------------------------------------------------------------
@@ -42,6 +43,12 @@
   --color-agconn:    #5B6E2E;  /* sampled: agconn.com "Find work today" */
   --color-silicaui:  #00A0B9;  /* sampled: silicaui.com --color-accent, oklch(64% .13 211) */
   --color-sparx:     #E04631;  /* sampled: sparx.works "Start your story" */
+  --color-wizelens:  #2563EB;  /* sampled: wizelens.com "Get started", --wl-blue */
+
+  /* RocketEase's own brand is monochrome: its primary CTA is near-black.
+     So its rule reads as ink, not a hue — that is the product's colour, not a
+     placeholder. */
+  --color-rocketease: #0A0A0A; /* sampled: rocketease.com --color-primary */
 }
 
 /* ----------------------------------------------------------------------------

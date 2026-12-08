@@ -5,8 +5,8 @@
  *
  * Prices, feature counts, module names, trial lengths and capability claims
  * were taken from kanninja.com, meetpiggles.com, sparx.works, jotacular.com,
- * agconn.com and silicaui.com
- * in August 2026. Nothing is estimated and nothing is rounded. If a number here
+ * agconn.com and silicaui.com in August 2026, and from wizelens.com in
+ * December 2026. Nothing is estimated and nothing is rounded. If a number here
  * disagrees with the product's site, the site is right and this is stale —
  * these are the first things to re-check before launch.
  *
@@ -23,6 +23,11 @@
  * until AGCONN publishes real ones. docs/landing.md §9 forbids inventing them,
  * and quoting an aspirational figure from a product site onto the parent
  * company's portfolio would launder it into a fact.
+ *
+ * ⚠️ ROCKETEASE HAS NO ARTICLE ON PURPOSE. It is coming soon, so its detail
+ * page falls back to the short form. Its site's testimonials are still
+ * placeholders and its screenshots are dated mockups — write the article once
+ * it opens, from what is true then.
  *
  * Kept separate from `products.ts` so the index data stays small — the homepage
  * and footer import that and never pay for this.
@@ -54,6 +59,69 @@ export type ProductArticle = {
 };
 
 export const ARTICLES: Record<string, ProductArticle> = {
+  /* --------------------------------------------------------------- WizeLens */
+  wizelens: {
+    lede: "Something is slow, and the logs say every service was fine. The browser blames the API, the API blames the database, and the database ran eight queries where one would do. Nobody is lying — each tool sees one hop. WizeLens shows you everything one request did: the click in the browser, every service it touched, every SQL query, and the render, on one timeline.",
+    sections: [
+      {
+        heading: "One click. Every hop.",
+        body: [
+          "Add a small package to your app and every request becomes one trace. It follows the request from the browser through a .NET gateway, a Node API, and on into the database, with no manual setup between them.",
+          "Built on OpenTelemetry, so Java, Python and Go services join the same trace, and any other language can send to the hub.",
+        ],
+      },
+      {
+        heading: "The problems are found for you",
+        body: [
+          "You do not have to ask WizeLens to look. It checks every trace for the mistakes that slow real apps down, ranks them, and tells you how to fix them — the orders loaded one customer at a time, when one query would load them all.",
+          "It also compares every service and endpoint with the same hour in the four weeks before. When error rate, p95 or traffic is above normal, it says so and names the likely cause: a new release, a new error, a slower query, or a service further down the calls. Plain statistics, no AI.",
+        ],
+        list: [
+          "N+1 queries and duplicate queries",
+          "Slow queries and errors",
+          "Render hot spots in the browser",
+        ],
+      },
+      {
+        heading: "Open /_wizelens. That is it.",
+        body: [
+          "Two lines in .NET. One in Node. The dashboard runs on your service's own port — no account, no agent, no collector — and a small HUD in the corner of the page shows the latest request as you work.",
+          "The .NET and Node add-ons are on in development and off in production unless you turn them on. In production they only send: traces go to your hub or cloud, and the app serves no dashboard.",
+        ],
+      },
+      {
+        heading: "Your AI can look. Only if you let it.",
+        body: [
+          "There is no AI inside WizeLens. There is a door: a read-only MCP endpoint your own agent can use to read traces, slow queries, N+1 problems, errors and security risks for the projects you allow. On an add-on or the hub it is closed until you open it.",
+          "Secrets are redacted before anything is stored, and the software sends no telemetry to WizeWorks.",
+        ],
+      },
+      {
+        heading: "Start in one app. Grow to a team.",
+        body: [
+          "The same dashboard at every step. Move up when you need to, and not before.",
+        ],
+        list: [
+          "In the app — one package per service, traces kept in a small SQLite file",
+          "The local hub — every service sends to one place, with alerts, uptime checks and SLOs",
+          "WizeLens Cloud — the same dashboard for a whole team, hosted or on your own Postgres",
+        ],
+      },
+    ],
+    audience: {
+      heading: "It starts at the developer's desk",
+      body: "For teams on .NET, Node, Java, Python and Go, with React, Next.js, Vue, Angular or Svelte in the browser, who want to see what one request did before they reach for a full observability platform — and keep the same dashboard when they do.",
+    },
+    pricing: {
+      headline: "Free, and open source",
+      detail: "The add-ons, the local hub and the cloud service are open source under the MIT License. The hosted WizeLens Cloud has a Free plan and paid plans for more data and history.",
+      points: [
+        "Use it in any project, including paid ones",
+        "Run the hub or the cloud yourself, for free",
+        "Hosted cloud: Free plan, with paid plans for more data and history",
+      ],
+    },
+  },
   /* ---------------------------------------------------------------- Piggles */
   piggles: {
     lede: "It is Thursday night and you are still doing the admin. Bookings live in one app, invoices in another, stock is a spreadsheet, and the customers are in your phone. None of them have ever spoken to each other. That gap — not any one of those tools being bad — is the thing Piggles was built to close.",

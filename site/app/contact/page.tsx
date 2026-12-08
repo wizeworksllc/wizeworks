@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PRODUCTS } from "@/lib/products";
+import { LIVE_PRODUCTS } from "@/lib/products";
 import { PageShell } from "@/components/sections/page-shell";
 import { ContactForm } from "@/components/contact/contact-form";
 import { Reveal } from "@/components/motion/reveal";
@@ -21,7 +21,8 @@ export const metadata: Metadata = {
  * sites are offered as a working alternative rather than left implicit.
  */
 export default function ContactPage() {
-  const reachable = PRODUCTS.filter((p) => p.url);
+  // Support lives with live products only — a coming-soon one has no users yet.
+  const reachable = LIVE_PRODUCTS.filter((p) => p.url);
 
   return (
     <PageShell

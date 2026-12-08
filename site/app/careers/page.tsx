@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { buttonClasses } from "@wizeworks/silicaui-react/server";
-import { PRODUCTS } from "@/lib/products";
+import { LIVE_PRODUCTS, PRODUCTS, countWord } from "@/lib/products";
 import { PageShell } from "@/components/sections/page-shell";
 import { Reveal } from "@/components/motion/reveal";
 
@@ -134,8 +134,11 @@ export default function CareersPage() {
                 What you would be working on
               </h2>
               <p className="text-base-content/75">
-                All {PRODUCTS.length} are live. The fastest way to know whether
-                this is interesting is to go and use them.
+                {LIVE_PRODUCTS.length === PRODUCTS.length
+                  ? `All ${PRODUCTS.length} are live.`
+                  : `${countWord(LIVE_PRODUCTS.length, true)} are live, and ${countWord(PRODUCTS.length - LIVE_PRODUCTS.length)} ${PRODUCTS.length - LIVE_PRODUCTS.length === 1 ? "is" : "are"} on the way.`}{" "}
+                The fastest way to know whether this is interesting is to go
+                and use them.
               </p>
             </div>
             <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
