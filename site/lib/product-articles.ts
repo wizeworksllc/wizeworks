@@ -5,8 +5,8 @@
  *
  * Prices, feature counts, module names, trial lengths and capability claims
  * were taken from kanninja.com, meetpiggles.com, sparx.works, jotacular.com,
- * agconn.com and silicaui.com in August 2026, and from wizelens.com in
- * December 2026. Nothing is estimated and nothing is rounded. If a number here
+ * agconn.com and silicaui.com in August 2026, and from wizelens.com and
+ * rocketease.com in December 2026. Nothing is estimated and nothing is rounded. If a number here
  * disagrees with the product's site, the site is right and this is stale —
  * these are the first things to re-check before launch.
  *
@@ -24,11 +24,12 @@
  * and quoting an aspirational figure from a product site onto the parent
  * company's portfolio would launder it into a fact.
  *
- * ⚠️ ROCKETEASE HAS NO ARTICLE ON PURPOSE. It runs in production but is not
- * launched yet (billing and the network approvals are pending), so its detail
- * page falls back to the short form and the site lists it without promoting
- * it. Its site's testimonials are still placeholders — write the article at
- * launch, from what is true then.
+ * ⚠️ ROCKETEASE RUNS IN PRODUCTION BUT IS NOT LAUNCHED. Billing and the
+ * social network approvals are pending, so the site lists it as "Launching
+ * soon" without promoting it. Its article describes what the product DOES,
+ * from rocketease.com's features and pricing pages. It quotes no customers
+ * (its testimonials are placeholders) and no price amounts (none are
+ * published). Re-check the networks section at launch.
  *
  * Kept separate from `products.ts` so the index data stays small — the homepage
  * and footer import that and never pay for this.
@@ -442,6 +443,72 @@ export const ARTICLES: Record<string, ProductArticle> = {
     audience: {
       heading: "A place to put things, not a system to maintain",
       body: "It sits beside whatever you already use rather than replacing it, and hands your agent the part you scribbled.",
+    },
+  },
+  /* ------------------------------------------------------------- RocketEase */
+  rocketease: {
+    lede: "Social marketing usually lives in five places at once. The calendar is a spreadsheet, the drafts are in a doc, approvals happen in a chat thread, the replies are in each network's own app, and the numbers are in a sixth tool that nobody trusts. RocketEase is organised around the life of one piece of social marketing instead: plan it, publish it, answer the people who reply, and measure what it did — in one system, with nothing re-keyed between the steps.",
+    sections: [
+      {
+        heading: "Plan before anyone starts writing",
+        body: [
+          "One calendar across every connected channel, in month, week and list views, filtered by campaign, status, owner or network. Drag a post to reschedule it, and see the preview before you commit.",
+          "A campaign holds organic and paid together — objective, dates, owner, channels, spend and outcomes in one record. The brand hub holds the voice, palette, approved messaging and compliance rules, and every fact in it was entered by a person. The product never invents a brand fact.",
+        ],
+      },
+      {
+        heading: "Compose once, tune per channel",
+        body: [
+          "One piece of content, with a variant per network where it needs to differ. A caption that has to change for LinkedIn can, without anyone keeping four drafts in step.",
+          "Every publish carries a key that stops it going out twice. After an unclear error from a network, RocketEase checks with the network before it tries again, and it never retries a failure that will not fix itself. When something does fail, it says why in words, not a stack trace.",
+        ],
+        list: [
+          "Approvals with preview, diff, comments and version history",
+          "A narrow approver view for clients, so they see only what they should",
+          "AI drafting from your brand hub, metered in credits you can watch as you spend them — and a person reviews before anything publishes",
+        ],
+      },
+      {
+        heading: "One inbox for everything people say back",
+        body: [
+          "Comments, mentions, direct messages and reviews from every connected channel arrive in one queue, with no duplicates. Customer history, saved replies and internal notes sit beside the thread.",
+          "A reply that gets an unclear answer from a network is checked before anything is resent, so a customer never gets the same answer twice.",
+        ],
+      },
+      {
+        heading: "Numbers that do not flatter themselves",
+        body: [
+          "Organic and paid sit in one view, with campaign attribution and the split between them. Conversion tracking refuses to double-count: a sale reported by the ad platform and by your own site is claimed once, not twice.",
+          "When a network stops reporting a metric, RocketEase shows it as unavailable, with the reason — never as a zero that looks like a real result.",
+        ],
+      },
+      {
+        heading: "Built for agencies, and locked down",
+        body: [
+          "Each brand or client is its own workspace. An agency sees an overview across all of them, with eight roles so each person sees what they should and nothing more.",
+          "Every record is checked against its organisation and workspace on the server, for every request. Two-factor sign-in, single sign-on, user provisioning, and an audit log that nobody can edit — including RocketEase.",
+        ],
+      },
+      {
+        heading: "The networks",
+        body: [
+          "Instagram, Facebook, LinkedIn and TikTok are the networks at launch, with X, YouTube and Pinterest also named. Each one depends on that network's own API and its approval, which is the part of launching that takes the longest.",
+        ],
+      },
+    ],
+    audience: {
+      heading: "For teams who do real marketing work",
+      body: "Businesses running one brand, and agencies running many, who want planning, publishing, replies and results in one place — and approvals that a client can actually use.",
+    },
+    pricing: {
+      headline: "One plan. Everything in it.",
+      detail: "Priced per workspace, so an agency pays for the clients it has and a single business pays for one brand. No feature is held back for a higher tier.",
+      points: [
+        "14-day free trial, with no card needed to start",
+        "200 AI credits per workspace, per billing period",
+        "Ad spend goes straight to the network — RocketEase never takes a percentage",
+        "Cancel online, in one click",
+      ],
     },
   },
 };
