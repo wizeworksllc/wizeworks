@@ -73,9 +73,9 @@ export default function ProductsPage() {
                 />
 
                 <div className="grid gap-3">
-                  {(p.featured || p.status === "coming-soon") && (
+                  {(p.featured || p.status === "launching-soon") && (
                     <span className="w-fit rounded-full border border-base-300 px-2.5 py-0.5 text-sm text-base-content/75">
-                      {p.featured ? "Now available" : "Coming soon"}
+                      {p.featured ? "Now available" : "Launching soon"}
                     </span>
                   )}
                   <h2 className="display-3">{p.name}</h2>

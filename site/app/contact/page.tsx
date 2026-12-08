@@ -21,7 +21,7 @@ export const metadata: Metadata = {
  * sites are offered as a working alternative rather than left implicit.
  */
 export default function ContactPage() {
-  // Support lives with live products only — a coming-soon one has no users yet.
+  // Support lives with live products only — a product not yet launched is not taking customers.
   const reachable = LIVE_PRODUCTS.filter((p) => p.url);
 
   return (

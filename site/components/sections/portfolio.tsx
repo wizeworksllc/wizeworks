@@ -295,8 +295,8 @@ export function Portfolio() {
                     {p.name}
                   </span>
                   <span className="flex flex-wrap items-center gap-2 text-sm text-base-content/55">
-                    {p.status === "coming-soon" && (
-                      <StatusTag>Coming soon</StatusTag>
+                    {p.status === "launching-soon" && (
+                      <StatusTag>Launching soon</StatusTag>
                     )}
                     {p.category}
                   </span>
