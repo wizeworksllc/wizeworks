@@ -3,7 +3,8 @@
 ## What this repo is
 
 Brand and product-spec documentation for **WizeWorks LLC** — the parent company / product
-studio behind Piggles, sparx, AGCONN, kanNINJA, jotacular, and SilicaUI.
+studio behind WizeLens, Piggles, sparx, AGCONN, kanNINJA, jotacular, SilicaUI,
+and RocketEase (coming soon).
 
 ```
 docs/design.md      Design system — brand foundation, logo rules, palette, type, materials
@@ -55,13 +56,15 @@ product there gives it a homepage card, an index row, a detail page, and a
 footer link — no route to create by hand.
 
 Product names are **styled, not merely capitalised**: `AGCONN`, `jotacular`,
-`kanNINJA`, `sparx`, `SilicaUI`. Never title-case them, and never let
+`kanNINJA`, `sparx`, `SilicaUI`, `WizeLens`, `RocketEase`. Never title-case them, and never let
 `text-transform` set them.
 
 **SilicaUI is both a product in the portfolio and the design system this site is
 built on.** Adding a product means: an entry in `lib/products.ts`, an article in
 `lib/product-articles.ts`, a colour role in `styles/theme.css`, and an entry in
-the three `ACCENT` maps (portfolio, products index, product detail). Counts on
+the three `ACCENT` maps (portfolio, products index, product detail).
+`featured: true` puts one product in the homepage spotlight (WizeLens now);
+`status: "coming-soon"` labels a product and keeps it out of "live" claims. Counts on
 the page are derived from `PRODUCTS.length`, so they never need touching.
 
 The contact form's delivery is intentionally unconfigured — `/api/contact`

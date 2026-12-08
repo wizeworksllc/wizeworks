@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { PRODUCTS } from "@/lib/products";
+import { PRODUCTS, countWord } from "@/lib/products";
 import { PageShell } from "@/components/sections/page-shell";
 import { Reveal } from "@/components/motion/reveal";
 import { TrackLink } from "@/components/analytics/track-link";
 
 export const metadata: Metadata = {
   title: "Products",
-  description:
-    "Six products for six different kinds of work. Built by WizeWorks on one shared foundation.",
+  description: `${countWord(PRODUCTS.length, true)} products for ${countWord(PRODUCTS.length)} different kinds of work. Built by WizeWorks on one shared foundation.`,
 };
 
 /**
@@ -29,12 +28,14 @@ const ACCENT: Record<string, string> = {
   jotacular: "bg-jotacular",
   agconn: "bg-agconn",
   silicaui: "bg-silicaui",
+  wizelens: "bg-wizelens",
+  rocketease: "bg-rocketease",
 };
 
 export default function ProductsPage() {
   return (
     <PageShell
-      title="Six products. One standard."
+      title={`${countWord(PRODUCTS.length, true)} products. One standard.`}
       intro="Different industries, different people, different problems. What they share is the care underneath them — and a company that keeps showing up after launch."
     >
       <div className="mx-auto grid max-w-6xl gap-24 px-6 py-24">
@@ -72,6 +73,11 @@ export default function ProductsPage() {
                 />
 
                 <div className="grid gap-3">
+                  {(p.featured || p.status === "coming-soon") && (
+                    <span className="w-fit rounded-full border border-base-300 px-2.5 py-0.5 text-sm text-base-content/75">
+                      {p.featured ? "Now available" : "Coming soon"}
+                    </span>
+                  )}
                   <h2 className="display-3">{p.name}</h2>
                   <p className="lead text-base-content/80">{p.positioning}</p>
                 </div>

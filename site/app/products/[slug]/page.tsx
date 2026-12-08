@@ -28,6 +28,8 @@ const ACCENT: Record<string, string> = {
   jotacular: "bg-jotacular",
   agconn: "bg-agconn",
   silicaui: "bg-silicaui",
+  wizelens: "bg-wizelens",
+  rocketease: "bg-rocketease",
 };
 
 export function generateStaticParams() {
@@ -69,6 +71,11 @@ export default async function ProductPage({
         <Reveal>
           <div className="grid gap-12 md:grid-cols-[1fr_0.85fr] md:items-start md:gap-16">
             <div className="grid gap-8">
+              {product.status === "coming-soon" && (
+                <span className="w-fit rounded-full border border-base-300 px-2.5 py-0.5 text-sm text-base-content/75">
+                  Coming soon
+                </span>
+              )}
               <p className="lead max-w-[54ch] text-base-content/85">
                 {article ? article.lede : product.outcome}
               </p>
@@ -244,7 +251,9 @@ export default async function ProductPage({
                   href={product.url}
                   className={`${buttonClasses({ color: "primary", size: "lg" })} group`}
                 >
-                  Try {product.name}
+                  {product.status === "coming-soon"
+                    ? `See ${product.name}`
+                    : `Try ${product.name}`}
                   <span
                     aria-hidden="true"
                     className="inline-block transition-transform duration-200 group-hover:translate-x-1"

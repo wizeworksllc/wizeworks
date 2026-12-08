@@ -8,19 +8,18 @@
  * marketing sites** — verified in production, not written here. Those are
  * `draft: false`.
  *
- * All five are now sourced from their own live sites. AGCONN came last: its
- * domain was returning a Cloudflare 1000 error until 27 Aug 2026.
+ * All are sourced from their own live sites. AGCONN came last: its
+ * domain was returning a Cloudflare 1000 error until 27 Aug 2026. WizeLens and
+ * RocketEase were added in Dec 2026 from wizelens.com and rocketease.com.
  *
  * NAMES ARE EXACT. `AGCONN` is all caps, `jotacular` is all lowercase, and
- * `kanNINJA` carries its internal capitals. These are how the brands are
+ * `kanNINJA`, `WizeLens` and `RocketEase` carry their internal capitals. These are how the brands are
  * written — never title-case them, and never let a CSS `text-transform` decide
  * casing for a product name.
  *
- * `color` is a registered Silica role, not a hex. All five currently resolve to
- * charcoal — see the TODO in styles/theme.css. The portfolio will read
- * monochrome until the real brand hexes land, which is the correct neutral
- * state (docs/design.md §7: WizeWorks stays neutral, the product brings the
- * colour) rather than a placeholder that invents one.
+ * `color` is a registered Silica role, not a hex. Each resolves to a colour
+ * sampled from the product's own live site — see styles/theme.css
+ * (docs/design.md §7: WizeWorks stays neutral, the product brings the colour).
  */
 
 export type Product = {
@@ -33,6 +32,8 @@ export type Product = {
   outcome: string;
   /** Registered Silica colour role — see styles/theme.css. */
   color:
+    | "wizelens"
+    | "rocketease"
     | "kanninja"
     | "agconn"
     | "sparx"
@@ -54,9 +55,45 @@ export type Product = {
   href: string;
   /** False once the owner has approved the copy. */
   draft: boolean;
+  /**
+   * The one product the company is putting in front right now. The homepage
+   * portfolio gives it a full-width spotlight card above the rest. Keep it to
+   * ONE product — two spotlights is no spotlight.
+   */
+  featured?: boolean;
+  /**
+   * "coming-soon" marks a product that is announced but not yet open to
+   * everyone. It is labelled as such wherever it appears, and it is left out
+   * of anything that claims a product is live or offers its support.
+   */
+  status?: "coming-soon";
 };
 
 export const PRODUCTS: Product[] = [
+  {
+    // WizeLens leads the list: it is the current focus (Dec 2026), and list
+    // order is what the products index, the footer and the about page follow.
+    slug: "wizelens",
+    name: "WizeLens",
+    positioning: "See what matters.",
+    category: "Developer diagnostics",
+    outcome:
+      "Everything one request did — the click in the browser, every service it touched, every SQL query, and the render — on one timeline. The problems are found for you.",
+    color: "wizelens",
+    // The dashboard overview capture published on wizelens.com itself.
+    screenshot: "/products/wizelens.jpg",
+    url: "https://wizelens.com",
+    highlights: [
+      "Open source under MIT.",
+      "Two lines in .NET. One in Node. No account, no agent, no collector.",
+      "Finds N+1 queries, slow queries and errors, ranks them, and tells you how to fix them.",
+      "For .NET, Node, Java, Python, Go, React, Next.js, Vue, Angular, and Svelte.",
+      "No AI inside — a read-only door your own agent can use, closed until you open it.",
+    ],
+    href: "/products/wizelens",
+    draft: false,
+    featured: true,
+  },
   {
     slug: "piggles",
     name: "Piggles",
@@ -174,7 +211,50 @@ export const PRODUCTS: Product[] = [
     href: "/products/jotacular",
     draft: false,
   },
+  {
+    slug: "rocketease",
+    name: "RocketEase",
+    // Quoted as rocketease.com writes it.
+    positioning: "Effortless Launch. Better by Design.",
+    category: "Social marketing",
+    outcome:
+      "Plan, publish, engage, and grow across every platform from one social marketing platform.",
+    color: "rocketease",
+    // No screenshot until it opens: the captures in the RocketEase repo are
+    // design mockups, and the well says "Interface pending" rather than show one.
+    url: "https://rocketease.com",
+    highlights: [
+      "Plan, publish, engage and optimize — one platform, every step.",
+      "Comments, mentions and messages in one inbox.",
+      "Preview, validation, approval and audit history before anything posts.",
+      "Organic and paid compared side by side.",
+      "Isolated client workspaces for agencies.",
+    ],
+    href: "/products/rocketease",
+    draft: false,
+    status: "coming-soon",
+  },
 ];
+
+/** Products open to everyone — not marked coming soon. */
+export const LIVE_PRODUCTS = PRODUCTS.filter((p) => p.status !== "coming-soon");
+
+/** The spotlight product, if one is set. */
+export const FEATURED_PRODUCT = PRODUCTS.find((p) => p.featured);
+
+const NUMBER_WORDS = [
+  "zero", "one", "two", "three", "four", "five", "six",
+  "seven", "eight", "nine", "ten", "eleven", "twelve",
+];
+
+/**
+ * A count written as a word ("eight"), for copy like "Eight products". Falls
+ * back to digits past twelve. Keeps page copy in step with PRODUCTS.length.
+ */
+export function countWord(n: number, capitalise = false): string {
+  const w = NUMBER_WORDS[n] ?? String(n);
+  return capitalise ? w.charAt(0).toUpperCase() + w.slice(1) : w;
+}
 
 /** True while any product copy is still awaiting sign-off. */
 export const HAS_DRAFT_COPY = PRODUCTS.some((p) => p.draft);

@@ -1,14 +1,20 @@
 import Image from "next/image";
 import { TrackLink } from "@/components/analytics/track-link";
-import { PRODUCTS } from "@/lib/products";
+import Link from "next/link";
+import { FEATURED_PRODUCT, PRODUCTS, type Product } from "@/lib/products";
 import { Reveal } from "@/components/motion/reveal";
 
 /**
  * Section 04 — Product portfolio. docs/landing.md §6.
  *
  * "Do not present the products as five identical SaaS cards." The layout is
- * deliberately asymmetric: the first two products get feature cards with room
- * for a real interface visual, the remaining three sit in a quieter row.
+ * deliberately asymmetric, in three tiers:
+ *
+ *   1. One spotlight — the `featured` product, full width, with its own points
+ *      and a direct link out. This is where the company says what it is
+ *      putting in front right now.
+ *   2. Two feature cards with room for a real interface visual.
+ *   3. The rest in a quieter row.
  *
  * Category labels were uppercase tracked 10px — an eyebrow at an illegible
  * size. They are now sentence-case text at 14px, which is the smallest step the
@@ -48,7 +54,101 @@ const ACCENT: Record<
   jotacular: { rule: "bg-jotacular", hover: "group-hover:border-jotacular/50" },
   agconn:    { rule: "bg-agconn",    hover: "group-hover:border-agconn/50" },
   silicaui:  { rule: "bg-silicaui",  hover: "group-hover:border-silicaui/50" },
+  wizelens:  { rule: "bg-wizelens",  hover: "group-hover:border-wizelens/50" },
+  rocketease: { rule: "bg-rocketease", hover: "group-hover:border-rocketease/50" },
 };
+
+/**
+ * A status tag beside the category. Plain text in a hairline pill — not a
+ * Silica badge, whose sizes carry their own sub-14px font sizes. Charcoal, never
+ * product colour (see the contrast note above).
+ */
+function StatusTag({ children }: { children: string }) {
+  return (
+    <span className="rounded-full border border-base-300 px-2.5 py-0.5 text-sm text-base-content/75">
+      {children}
+    </span>
+  );
+}
+
+/**
+ * Column spans for the supporting row on a 6-column grid. Full rows take three
+ * cards of two columns each; a short last row stretches its cards to fill the
+ * width rather than leaving a hole at the end. Class names are literal so
+ * Tailwind can see them.
+ */
+function supportingSpan(i: number, n: number): string {
+  const inLast = n % 3 || 3;
+  if (i < n - inLast || inLast === 3) return "md:col-span-2";
+  return inLast === 2 ? "md:col-span-3" : "md:col-span-6";
+}
+
+function Spotlight({ p }: { p: Product }) {
+  return (
+    <article
+      className={`group grid gap-10 rounded-lg border border-base-300 bg-base-100 p-8 transition-colors duration-[400ms] md:grid-cols-[0.85fr_1.15fr] md:items-center md:gap-14 md:p-12 ${ACCENT[p.color].hover}`}
+    >
+      <div className="grid gap-6">
+        <span
+          aria-hidden="true"
+          className={`h-[3px] w-16 rounded-full ${ACCENT[p.color].rule}`}
+        />
+
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <StatusTag>Now available</StatusTag>
+          <span className="text-sm text-base-content/55">{p.category}</span>
+        </div>
+
+        <div className="grid gap-3">
+          <h3 className="display-3">{p.name}</h3>
+          <p className="lead text-base-content/85">{p.positioning}</p>
+        </div>
+
+        <p className="max-w-[52ch] text-base-content/75">{p.outcome}</p>
+
+        <ul className="grid gap-2.5">
+          {p.highlights.slice(0, 3).map((h) => (
+            <li key={h} className="flex gap-3 text-base-content/75">
+              <span aria-hidden="true" className="text-base-content/35">
+                —
+              </span>
+              {h}
+            </li>
+          ))}
+        </ul>
+
+        <div className="flex flex-wrap items-center gap-6 pt-1">
+          <TrackLink
+            event="product_card_click"
+            props={{ product: p.slug, placement: "spotlight" }}
+            href={p.href}
+            className="group/link inline-flex items-center gap-2 font-medium underline-offset-4 hover:underline"
+          >
+            Explore {p.name}
+            <span
+              aria-hidden="true"
+              className="inline-block transition-transform duration-200 group-hover/link:translate-x-1"
+            >
+              →
+            </span>
+          </TrackLink>
+          {p.url && (
+            <Link
+              href={p.url}
+              className="text-base-content/65 underline-offset-4 hover:text-base-content hover:underline"
+            >
+              Visit {p.name} ↗
+            </Link>
+          )}
+        </div>
+      </div>
+
+      <div className="transition-transform duration-300 group-hover:-translate-y-1">
+        <ScreenshotWell name={p.name} src={p.screenshot} />
+      </div>
+    </article>
+  );
+}
 
 function ScreenshotWell({ name, src }: { name: string; src?: string }) {
   if (src) {
@@ -88,8 +188,10 @@ export function Portfolio() {
    * This re-sorts itself as captures land, so no one has to remember to
    * reorder the array.
    */
-  const withShot = PRODUCTS.filter((p) => p.screenshot);
-  const withoutShot = PRODUCTS.filter((p) => !p.screenshot);
+  const spotlight = FEATURED_PRODUCT;
+  const others = PRODUCTS.filter((p) => p !== spotlight);
+  const withShot = others.filter((p) => p.screenshot);
+  const withoutShot = others.filter((p) => !p.screenshot);
   const ordered = [...withShot, ...withoutShot];
   const [lead, second, ...rest] = ordered;
 
@@ -111,6 +213,13 @@ export function Portfolio() {
             </p>
           </div>
         </Reveal>
+
+        {/* The spotlight — the product in front right now */}
+        {spotlight && (
+          <Reveal>
+            <Spotlight p={spotlight} />
+          </Reveal>
+        )}
 
         {/* Two feature cards */}
         <div className="grid gap-6 md:grid-cols-2">
@@ -162,10 +271,14 @@ export function Portfolio() {
           ))}
         </div>
 
-        {/* Three supporting cards */}
-        <div className="grid gap-6 md:grid-cols-3">
+        {/* Supporting cards */}
+        <div className="grid gap-6 md:grid-cols-6">
           {rest.map((p, i) => (
-            <Reveal key={p.slug} index={i} className="h-full">
+            <Reveal
+              key={p.slug}
+              index={i % 3}
+              className={`h-full ${supportingSpan(i, rest.length)}`}
+            >
               <TrackLink
                 event="product_card_click"
                 props={{ product: p.slug, placement: "supporting" }}
@@ -181,7 +294,10 @@ export function Portfolio() {
                   <span className="text-xl font-semibold tracking-tight">
                     {p.name}
                   </span>
-                  <span className="text-sm text-base-content/55">
+                  <span className="flex flex-wrap items-center gap-2 text-sm text-base-content/55">
+                    {p.status === "coming-soon" && (
+                      <StatusTag>Coming soon</StatusTag>
+                    )}
                     {p.category}
                   </span>
                 </div>
