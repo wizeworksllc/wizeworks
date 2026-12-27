@@ -32,6 +32,12 @@ One more crosses into RocketEase, a second product run from the same console:
 |---|---|---|
 | Operator API | platform `/internal/operator/*` routes, specified in its `docs/operator-api.md` | `packages/operator/src/rocketease` (the client), `app/(console)/rocketease` |
 
+And one into NounIQ:
+
+| Contract | NounIQ side | This side |
+|---|---|---|
+| Operator API | its own port behind the Service `nouniq-operator`, specified in its `docs/05-integrations/OPERATOR-API.md` | `packages/operator/src/nouniq` (the client), `app/(console)/nouniq` |
+
 The sign-in tables are the one that bites. Better Auth writes whatever columns
 its plugins declare, and the tables are created by sparx migrations. Upgrading
 `better-auth` here can need a migration there first. 1.6.33 did: it added two
@@ -53,6 +59,7 @@ The deploy reads these from Key Vault `kv-wizeworks-prod-cus` into the
 | `NEXT_ACTIONS_KEY_ADMIN` | `next-actions-key-admin` | optional |
 | `WIZELENS_KEY_ADMIN` | `wizelens-key-admin` | optional |
 | `ROCKETEASE_OPERATOR_TOKEN` | `rocketease-operator-token` | optional; without it the RocketEase pages say it is not connected |
+| `NOUNIQ_OPERATOR_TOKEN` | `nouniq-operator-token` | optional; without it the NounIQ pages say it is not connected. The same value is in `kv-nouniq-prod-cus` |
 
 They were copied from `kv-sparx-prod-cus` with `scripts/copy-secrets-from-sparx.sh`.
 `OPERATOR_AUTH_SECRET` and the operator token must stay equal to sparx's: the

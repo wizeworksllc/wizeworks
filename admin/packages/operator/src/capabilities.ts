@@ -62,6 +62,11 @@ export const OPERATOR_CAPABILITIES = [
   'rocketease:read',
   'rocketease:beta',
   'rocketease:spend',
+  // NounIQ (a third product, its own operator API): read workspaces, accounts and
+  // invite counts; lock an account, stop a workspace's invites, set its limit.
+  // Never its customers' requests, files or messages.
+  'nouniq:read',
+  'nouniq:act',
   // Manage the operator roster itself — grant/revoke capabilities, add/remove
   // operators. The ONLY capability that touches the operator identity store.
   'operator:admin',
@@ -98,6 +103,8 @@ export const OPERATOR_CAPABILITY_LABELS: Record<OperatorCapability, string> = {
   'rocketease:read': 'RocketEase: read organizations & betas',
   'rocketease:beta': 'RocketEase: turn a beta on or off',
   'rocketease:spend': 'RocketEase: see our vendor costs',
+  'nouniq:read': 'NounIQ: read workspaces & accounts',
+  'nouniq:act': 'NounIQ: lock accounts & limit invites',
   'operator:admin': 'Operators: manage the operator roster',
 };
 
@@ -112,7 +119,7 @@ export const CAPABILITY_BUNDLES = {
   super_admin: [...OPERATOR_CAPABILITIES],
   // Full sparx product operations, but not operator-roster management.
   sparx_admin: OPERATOR_CAPABILITIES.filter(
-    (c) => c !== 'operator:admin' && !c.startsWith('rocketease:')
+    (c) => c !== 'operator:admin' && !c.startsWith('rocketease:') && !c.startsWith('nouniq:')
   ),
   // Full RocketEase operations.
   rocketease_admin: [
@@ -120,6 +127,8 @@ export const CAPABILITY_BUNDLES = {
     'rocketease:beta',
     'rocketease:spend',
   ] satisfies OperatorCapability[],
+  // Full NounIQ operations.
+  nouniq_admin: ['nouniq:read', 'nouniq:act'] satisfies OperatorCapability[],
   // Financial data only, all products.
   billing_admin: ['billing:read', 'billing:act', 'rocketease:spend'] satisfies OperatorCapability[],
   // Read + bounded support actions + feedback replies; read (not act) on the

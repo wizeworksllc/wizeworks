@@ -146,3 +146,4 @@ jobs:
         NEXT_ACTIONS_KEY_ADMIN=next-actions-key-admin?
         WIZELENS_KEY_ADMIN=wizelens-key-admin?
         ROCKETEASE_OPERATOR_TOKEN=rocketease-operator-token?
+        NOUNIQ_OPERATOR_TOKEN=nouniq-operator-token?

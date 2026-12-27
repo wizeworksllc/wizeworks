@@ -15,6 +15,9 @@
 # and into the rocketease namespace for one: its platform Service's
 # /internal/operator/* routes, with ROCKETEASE_OPERATOR_TOKEN.
 #
+# and into the nouniq namespace for one: its nouniq-operator Service, with
+# NOUNIQ_OPERATOR_TOKEN. NounIQ's NetworkPolicy lets in only this app's pods.
+#
 # Secrets come from Key Vault `kv-wizeworks-prod-cus` into `admin-secrets`; the
 # deploy workflow lists which, and admin/README.md says how they got there.
 apiVersion: apps/v1
@@ -54,7 +57,7 @@ spec:
           envFrom:
             # OPERATOR_DATABASE_URL, OPERATOR_AUTH_SECRET,
             # SPARX_INTERNAL_OPERATOR_TOKEN, and OPERATOR_BOOTSTRAP_PASSWORD and
-            # ROCKETEASE_OPERATOR_TOKEN when the vault has them.
+            # ROCKETEASE_OPERATOR_TOKEN and NOUNIQ_OPERATOR_TOKEN when the vault has them.
             - secretRef:
                 name: admin-secrets
           env:
@@ -76,6 +79,10 @@ spec:
             # RocketEase pages say it is not connected; nothing else breaks.
             - name: ROCKETEASE_OPERATOR_URL
               value: http://platform.rocketease.svc.cluster.local
+            # NounIQ's operator API. Without NOUNIQ_OPERATOR_TOKEN the NounIQ pages
+            # say it is not connected; nothing else breaks.
+            - name: NOUNIQ_OPERATOR_URL
+              value: http://nouniq-operator.nouniq.svc.cluster.local
             # The platform tenant, which operator emails are attributed to.
             - name: SPARX_PLATFORM_TENANT_ID
               value: 1bfef66a-a489-4e0f-99fd-f041adc7ffaa

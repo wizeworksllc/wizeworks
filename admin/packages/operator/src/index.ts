@@ -170,3 +170,26 @@ export type {
   RocketEaseBetaInput,
   RocketEaseSpendResult,
 } from './rocketease/types';
+
+// NounIQ's operator API: a third product (its docs/05-integrations/OPERATOR-API.md).
+export {
+  createNounIqOperatorClient,
+  NounIqApiError,
+  NOUNIQ_TOKEN_HEADER,
+  NOUNIQ_OPERATOR_EMAIL_HEADER,
+  NOUNIQ_PAGE_SIZE,
+  type NounIqOperatorClient,
+  type NounIqOperatorClientConfig,
+} from './nouniq/client';
+
+export type {
+  NounIqOperator,
+  NounIqAccount,
+  NounIqAccountDetail,
+  NounIqWorkspace,
+  NounIqWorkspaceDetail,
+  NounIqAction,
+  NounIqLogEntry,
+  NounIqListParams,
+  NounIqList,
+} from './nouniq/types';
