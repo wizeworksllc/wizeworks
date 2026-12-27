@@ -2,11 +2,12 @@ import { describe, expect, it } from 'vitest';
 import { CONSOLE_NAV_GROUPS, visibleItems } from './console-nav-items';
 
 describe('console navigation', () => {
-  it('groups by product: Overview, sparx, RocketEase, then Platform', () => {
+  it('groups by product: Overview, sparx, RocketEase, NounIQ, then Platform', () => {
     expect(CONSOLE_NAV_GROUPS.map((g) => g.label)).toEqual([
       null,
       'sparx',
       'RocketEase',
+      'NounIQ',
       'Platform',
     ]);
   });
@@ -35,6 +36,16 @@ describe('console navigation', () => {
     ]);
     expect(visibleItems(re, ['rocketease:spend']).map((i) => i.href)).toEqual([
       '/rocketease/spend',
+    ]);
+  });
+
+  it('shows the NounIQ items only with nouniq:read', () => {
+    const nouniq = CONSOLE_NAV_GROUPS.find((g) => g.label === 'NounIQ')!;
+    expect(visibleItems(nouniq, ['rocketease:read', 'support:read'])).toEqual([]);
+    expect(visibleItems(nouniq, ['nouniq:read']).map((i) => i.href)).toEqual([
+      '/nouniq/workspaces',
+      '/nouniq/accounts',
+      '/nouniq/log',
     ]);
   });
 });

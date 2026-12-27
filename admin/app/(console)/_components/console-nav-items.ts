@@ -1,5 +1,6 @@
 import type { LucideIcon } from 'lucide-react';
 import {
+  Boxes,
   Building2,
   CreditCard,
   Globe,
@@ -12,7 +13,9 @@ import {
   MessageSquare,
   Receipt,
   Rocket,
+  ScrollText,
   TrendingUp,
+  UserRound,
   Users,
 } from 'lucide-react';
 import type { OperatorCapability } from '@wizeworks/operator';
@@ -49,7 +52,7 @@ export const CONSOLE_NAV_GROUPS: ConsoleNavGroup[] = [
     items: [{ href: '/', label: 'Overview', icon: Home }],
   },
   // Grouped by PRODUCT. The headings are product names, styled as written
-  // (`sparx`, `RocketEase`), so the rail and drawer never uppercase them.
+  // (`sparx`, `RocketEase`, `NounIQ`), so the rail and drawer never uppercase them.
   {
     label: 'sparx',
     items: [
@@ -140,6 +143,32 @@ export const CONSOLE_NAV_GROUPS: ConsoleNavGroup[] = [
         label: 'Our spend',
         icon: Receipt,
         capability: 'rocketease:spend',
+        prefix: true,
+      },
+    ],
+  },
+  {
+    label: 'NounIQ',
+    items: [
+      {
+        href: '/nouniq/workspaces',
+        label: 'Workspaces',
+        icon: Boxes,
+        capability: 'nouniq:read',
+        prefix: true,
+      },
+      {
+        href: '/nouniq/accounts',
+        label: 'Accounts',
+        icon: UserRound,
+        capability: 'nouniq:read',
+        prefix: true,
+      },
+      {
+        href: '/nouniq/log',
+        label: 'Log',
+        icon: ScrollText,
+        capability: 'nouniq:read',
         prefix: true,
       },
     ],
