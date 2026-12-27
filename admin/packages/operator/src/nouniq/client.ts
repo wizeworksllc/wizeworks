@@ -61,7 +61,7 @@ export interface NounIqOperatorClient {
 export function createNounIqOperatorClient(
   config: NounIqOperatorClientConfig
 ): NounIqOperatorClient {
-  const base = config.baseUrl.replace(/\/+$/, '');
+  const base = config.baseUrl.endsWith('/') ? config.baseUrl.slice(0, -1) : config.baseUrl;
 
   async function request<T>(path: string, operator: NounIqOperator, body?: unknown): Promise<T> {
     const headers: Record<string, string> = {
